@@ -17,7 +17,7 @@ public class DemospringormApplication implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) throws Exception {
-            customerService.testAllQueries();
+    public void run(String... args) {
+        customerService.testAllQueries();
     }
 }

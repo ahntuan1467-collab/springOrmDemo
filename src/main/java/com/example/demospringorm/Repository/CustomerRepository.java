@@ -1,7 +1,6 @@
-package com.example.demospringorm.Reporitory;
+package com.example.demospringorm.Repository;
 
 import com.example.demospringorm.Entity.Customer;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Modifying;
@@ -25,14 +24,13 @@ public interface CustomerRepository extends JpaRepository<Customer, Long>, JpaSp
     boolean existsBySDT(String SDT);
 
     @Query("SELECT c FROM Customer c WHERE c.email = :email")
-    Optional<Customer> findByEmailJPQL(@Param("email")String email);
+    Optional<Customer> findByEmailJPQL(@Param("email") String email);
 
     @Query("SELECT c FROM Customer c WHERE c.age BETWEEN :minAge AND :maxAge")
     List<Customer> findByAgeRange(@Param("minAge") int minAge, @Param("maxAge") int maxAge);
 
     @Query("SELECT c.name, c.age FROM Customer c")
     List<Object[]> findNameAndAge();
-
 
     @Query("SELECT COUNT(c) FROM Customer c WHERE c.SDT LIKE '01%'")
     Long countCustomersSDTStartWith01();
@@ -50,12 +48,11 @@ public interface CustomerRepository extends JpaRepository<Customer, Long>, JpaSp
     @Query("DELETE FROM Customer c WHERE c.age < :ageLimit")
     int deleteCustomersByAgeLessThan(@Param("ageLimit") int ageLimit);
 
-    @Query(value = "SELECT * FROM customer WHERE name LIKE '%:keyword%'", nativeQuery = true)
+    @Query(value = "SELECT * FROM customer WHERE name LIKE %:keyword%", nativeQuery = true)
     List<Customer> searchByKeywordNameNative(@Param("keyword") String keyword);
 
     @Query("SELECT c FROM Customer c WHERE c.id IN :ids")
     List<Customer> findByIdsInList(@Param("ids") List<Long> ids);
-
 
     @Query("SELECT c FROM Customer c WHERE c.id != :id")
     List<Customer> findAllExceptId(@Param("id") Long id);
